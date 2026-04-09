@@ -1,0 +1,101 @@
+﻿@model StudentInfo
+
+<h2>Create Student</h2>
+
+@if (TempData["Success"] != null)
+{
+    <p style="color:green">@TempData["Success"]</p>
+}
+
+
+<form asp-action="AddStudent" method="post" enctype="multipart/form-data">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div>
+        <label>First Name</label>
+        <input asp-for="FirstName" />
+        <span asp-validation-for="FirstName" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Last Name</label>
+        <input asp-for="LastName" />
+        <span asp-validation-for="LastName" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Phone</label>
+        <input asp-for="PhoneNumber" />
+        <span asp-validation-for="PhoneNumber" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password" />
+        <span asp-validation-for="Password" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Confirm Password</label>
+        <input asp-for="ConfirmPassword" type="password" />
+        <span asp-validation-for="ConfirmPassword" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Age</label>
+        <input asp-for="Age" type="number" />
+        <span asp-validation-for="Age" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Date of Birth</label>
+        <input asp-for="DateOfBirth" type="date" />
+        <span asp-validation-for="DateOfBirth" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Website</label>
+        <input asp-for="Website" />
+        <span asp-validation-for="Website" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Credit Card</label>
+        <input asp-for="CreditCardNumber" />
+        <span asp-validation-for="CreditCardNumber" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Student Code</label>
+        <input asp-for="StudentCode" />
+        <span asp-validation-for="StudentCode" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Gender</label>
+        <select asp-for="Gender" asp-items="Html.GetEnumSelectList<Gender>()">
+            <option value="">-- Select Gender --</option>
+        </select>
+        <span asp-validation-for="Gender" style="color:red"></span>
+    </div>
+
+
+    <div>
+        <input asp-for="AcceptTerms" type="checkbox" />
+        <label>Accept Terms</label>
+        <span asp-validation-for="AcceptTerms" style="color:red"></span>
+    </div>
+
+    <button type="submit">Submit</button>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
