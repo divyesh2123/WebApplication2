@@ -51,6 +51,7 @@ namespace WebApplication2.Models
         // 📅 Date of Birth
         [Required(ErrorMessage = "Date of birth is required")]
         [DataType(DataType.Date)]
+        [MinimumAge(18)]
         public DateTime DateOfBirth { get; set; }
 
         // 🌐 Website
@@ -72,6 +73,9 @@ namespace WebApplication2.Models
         // ⚧ Gender
         [Required(ErrorMessage = "Gender is required")]
         public Gender Gender { get; set; }
+
+
+      
 
     }
 

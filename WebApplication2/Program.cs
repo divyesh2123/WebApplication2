@@ -1,6 +1,8 @@
-﻿using Serilog;
+﻿using Microsoft.AspNetCore.Mvc.DataAnnotations;
+using Serilog;
 using Serilog.Events;
 using WebApplication2;
+using WebApplication2.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 

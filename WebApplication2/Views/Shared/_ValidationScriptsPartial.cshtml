@@ -1,2 +1,28 @@
 ﻿<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
 <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+
+<script>
+
+        $.validator.addMethod("minage", function (value, element, params) {
+        if (!value) return true;
+
+        var birthDate = new Date(value);
+        var today = new Date();
+
+        var age = today.getFullYear() - birthDate.getFullYear();
+        var m = today.getMonth() - birthDate.getMonth();
+
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+
+        return age >= params;
+    });
+
+    $.validator.unobtrusive.adapters.add("minage", ["age"], function (options) {
+        options.rules["minage"] = options.params.age;
+        options.messages["minage"] = options.message;
+    });
+
+
+</script>
